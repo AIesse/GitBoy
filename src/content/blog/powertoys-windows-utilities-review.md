@@ -1,7 +1,7 @@
 ---
 title: "PowerToys：微软维护的 31 个 Windows 小工具，装一次省一堆小事"
 description: "Microsoft PowerToys 是微软开源的 Windows 增强工具集，含 FancyZones、PowerToys Run、PowerRename 等 31 个模块。功能、限制、安装与适用场景。"
-pubDate: 2026-11-30T12:52:47+08:00
+pubDate: 2026-11-30T12:58:53+08:00
 tags: [效率工具, 开源软件, 工具]
 ---
 
@@ -23,7 +23,7 @@ Windows 自带的贴边只能二分、四分。FancyZones 让你自己画布局�
 
 ![FancyZones 布局编辑器：三个自定义区域与「保存并应用」](/GitBoy/images/powertoys-windows-utilities-review/02-fancyzones.jpg)
 
-设置页的快捷键总览里写着两件事：按住 Shift 拖动窗口激活区域，Win+` 打开布局编辑器。对每天开着编辑器、终端、浏览器三窗的人来说，这个模块本身就值回安装成本。
+设置页的快捷键总览里写着两件事：按住 Shift 拖动窗口激活区域，Win 加反引号键打开布局编辑器。对每天开着编辑器、终端、浏览器三窗的人来说，这个模块本身就值回安装成本。
 
 ### 2. PowerToys Run 与接班的 Command Palette
 
