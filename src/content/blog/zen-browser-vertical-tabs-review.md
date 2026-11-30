@@ -1,7 +1,7 @@
 ---
 title: "Zen Browser：把标签挪到左侧侧栏、按工作区分组的 Firefox 分支"
 description: "基于 Firefox 的开源浏览器 Zen Browser，用竖排侧栏、工作区、分屏与 Glance 重做标签管理；本文整理其功能、明确限制与安装方式。"
-pubDate: 2026-11-30T09:26:17+08:00
+pubDate: 2026-11-30T09:28:31+08:00
 tags: [开源软件, 效率工具, macOS]
 ---
 
@@ -53,7 +53,7 @@ Glance 是浮在当前页面之上的预览层：**按住 `Alt` 点击链接**�
 
 ### 5. 扩展照旧，主题换成 Mods
 
-Zen 基于 Firefox，所以扩展直接来自 addons.mozilla.org，Firefox 的扩展生态基本能用；但官方文档写明**不支持 Firefox 主题**，因为 Zen 的主题机制与 Firefox 不同。替代品是「Zen Mods」：只改浏览器界面的 CSS 补丁，从 zen-browser.app/mods 挑一个点安装即可，不用改配置文件。这也是 Zen 社区最活跃的部分——不少人在 Mods 里把侧栏宽度、标签圆角、地址栏样式改成自己想要的样子。
+Zen 基于 Firefox，所以扩展直接来自 addons.mozilla.org，Firefox 的扩展生态基本能用；但官方文档写明**不支持 Firefox 主题**，因为 Zen 的主题机制与 Firefox 不同。替代品是「Zen Mods」：只改浏览器界面的 CSS 补丁，从 zen-browser.app/mods 挑一个点安装即可，不用改配置文件、不用重启。列表里能看到具体的补丁在解决什么，比如「Sidebar Expand on Hover」让侧栏悬停展开、「No Sidebar Scrollbar」去掉侧栏的滚动条——都是官方没做成开关、社区先做出来的细节。
 
 ## 二、适合哪些使用场景？
 
@@ -61,7 +61,7 @@ Zen 基于 Firefox，所以扩展直接来自 addons.mozilla.org，Firefox 的�
 - **一台电脑上同时处理工作与私人事务：** 用工作区加容器把两套登录状态隔开，不必开两个浏览器。
 - **经常要对照两份资料：** 文档与后台、原文与译文、两个表格，分屏比来回切标签省事。
 - **Mac 用户想换掉 Safari 或 Chrome：** 又不想放弃 Firefox 的扩展与隐私设置，Zen 是同一个内核的另一种界面。
-- **喜欢折腾界面的人：** Mods 加实时编辑 CSS，比大多数浏览器留的改造空间都大。
+- **喜欢折腾界面的人：** Mods 加官方文档里的实时编辑 CSS，比大多数浏览器留的改造空间都大。
 
 如果你只用三五个标签、从不并排看页面，Zen 的竖排侧栏反而会占掉一块横向空间，用原生 Firefox 更省事。
 
