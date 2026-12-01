@@ -1,7 +1,7 @@
 ---
 title: "unkernel：把 Linux 内核编译成 WebAssembly，在浏览器里跑真内核"
 description: "把 Linux 内核编译成 WebAssembly 的 unkernel：真内核、真 MMU、真发行版软件包，浏览器与终端都能跑。功能、场景、限制与安装方式。"
-pubDate: 2026-12-01T09:29:19+08:00
+pubDate: 2026-12-01T09:31:21+08:00
 tags: [开源软件, 效率工具, 工具]
 ---
 
@@ -27,7 +27,9 @@ tags: [开源软件, 效率工具, 工具]
 
 执行分两级：先把 guest 代码块解码成紧凑操作，没有对应操作的交给参考解释器；热点代码由 JIT 在运行时编译成 wasm 模块，输出与解释器逐位一致。指令集覆盖 ARMv8.0-A 加 FP 与 AdvSIMD，以及 AES、PMULL、SHA1/2/512、SHA3、CRC32、LSE 原子指令，OpenSSL 的硬件加速路径不用改。
 
-JIT 的收益在官方 2026-11-18 的测试里是这样：一段 ash 循环从 4.0 秒降到 2.5 秒，`seq 100000 | sort -r` 从 7.1 秒降到 3.1 秒，`seq 250000 | gzip | gunzip` 从 6.5 秒降到 3.5 秒；guest 里的 OpenSSL 做 AES-128-GCM 约 100 MB/s、SHA-256 约 160 MB/s。同一份基准里 `fork` 比原生还快（57 µs 对 73 µs），README 也把这组数字照实写出来，但单次测量不宜当成普遍结论。设备则是小的半虚拟化驱动，分别对接宿主的块设备（kwblk）、网络（kwnet）、显示输入与声音（kwfb、kwinput、kwsnd）、摄像头（kwcam）、virtio-gpu（kwvirtio）、vsock（kwvsock）、共享内存（kwshm）、串口（kwserial）、蓝牙（kwbt）和 USB（kwusb）。
+JIT 的收益在官方 2026-11-18 的测试里是这样：一段 ash 循环从 4.0 秒降到 2.5 秒，`seq 100000 | sort -r` 从 7.1 秒降到 3.1 秒，`seq 250000 | gzip | gunzip` 从 6.5 秒降到 3.5 秒；guest 里的 OpenSSL 做 AES-128-GCM 约 100 MB/s、SHA-256 约 160 MB/s。同一份基准里 `fork` 比原生还快（57 µs 对 73 µs），README 也把这组数字照实写出来，但单次测量不宜当成普遍结论。
+
+设备则是小的半虚拟化驱动，分别对接宿主的块设备（kwblk）、网络（kwnet）、显示输入与声音（kwfb、kwinput、kwsnd）、摄像头（kwcam）、virtio-gpu（kwvirtio）、vsock（kwvsock）、共享内存（kwshm）、串口（kwserial）、蓝牙（kwbt）和 USB（kwusb）。
 
 ![unkernel 三层结构：未修改的 aarch64 程序、kwemu 与真内核、宿主 SDK](/GitBoy/images/unkernel-linux-in-wasm-review/04-architecture.jpg)
 
