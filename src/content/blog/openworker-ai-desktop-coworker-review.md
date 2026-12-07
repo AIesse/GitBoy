@@ -1,7 +1,7 @@
 ---
 title: "OpenWorker：一个住在本机的 AI 同事，派完活拿回一份文件"
 description: "OpenWorker 是吴恩达团队的 AI 桌面应用：本机运行、自带审批与沙箱、能接云端或本地模型，还能定时干活。功能、场景与安装方式评价。"
-pubDate: 2026-12-07T09:28:25+08:00
+pubDate: 2026-12-07T09:32:32+08:00
 tags: [开源软件, 效率工具, 工具]
 ---
 
@@ -47,7 +47,7 @@ OpenWorker 的界面就是一个对话窗口，但落点不在对话，而在「
 
 要让 AI 干正经活，绕不开你已经在用的那些服务。OpenWorker 在「设置 › 连接器」里做了引导式配置：填的不是配置文件，是一张表，粘 token 或走浏览器登录，填完会拿真实接口校验一次，再把账号身份回显给你。
 
-按仓库源码里的连接器清单（`coworker/connectors/descriptors.py`），一共声明了 40 项，覆盖 Slack、Gmail、Google 日历、Google Drive、Outlook、GitHub、GitLab、Notion、Confluence、Jira、Linear、Asana、ClickUp、monday、HubSpot、Salesforce、Stripe、QuickBooks、Zendesk、Discord、Telegram、WhatsApp、Figma、Canva、Box、Dropbox、DocuSign，以及 Amplitude、Mixpanel、PostHog 这类分析工具。其中 Datadog、Salesforce、Descript、Clay、PagerDuty 五项在源码里还只是占位（标着 `available=False`），界面上显示为即将推出。连接器之外还能自己加 MCP 服务器，远程 URL 或服务器 JSON 都支持。
+按仓库源码里的连接器清单（`coworker/connectors/descriptors.py`），一共声明了 40 项，覆盖 Slack、Gmail、Google 日历、Google Drive、Outlook、GitHub、GitLab、Notion、Confluence、Jira、Linear、Asana、ClickUp、monday、HubSpot、Stripe、QuickBooks、Zendesk、Discord、Telegram、WhatsApp、Figma、Canva、Box、Dropbox、DocuSign，以及 Amplitude、Mixpanel、PostHog 这类分析工具。其中 Datadog、Salesforce、Descript、Clay、PagerDuty 五项在源码里还只是占位（标着 `available=False`），界面上显示为即将推出。连接器之外还能自己加 MCP 服务器，远程 URL 或服务器 JSON 都支持。
 
 一个挺好用的细节是 Slack 委派：在 Slack 里 @ 一下 OpenWorker，任务会在你那台电脑上跑，结果回到同一个话题串里。也就是说，手机上发一句话，回家打开电脑看到活已经干完了——前提是那台机器开着。
 
@@ -83,7 +83,7 @@ OpenWorker 不带自己的模型，你接谁的都行。官方文档列出的直
 
 1. 真正在本机干活。代理循环、对话、连接器 token、模型密钥都存在本机，官方写明唯一的云端组件只是连接器登录时的 OAuth 中转；不注册账号也能用，手动填 API Key 即可。
 2. 安全模型是架构而不是插件。四档审批、只能由人触碰的硬底线、审查模型加熔断、容器级沙箱、逐次工具调用的审计记录，这几层是分开设计的，任何一层被绕过还有下一层。
-3. 模型自由度高。云端十来家、聚合渠道三家、本地六种服务端，国内几家主流厂商都在直连清单里，切换只在一个设置页里完成。
+3. 模型自由度高。云端十来家、聚合渠道三家、本地七种服务端，国内几家主流厂商都在直连清单里，切换只在一个设置页里完成。
 4. 连接器覆盖日常办公。40 项里有 35 项可直接用，邮件、日历、云盘、文档、代码托管、CRM、财务工具基本齐了，还能自己接 MCP。
 5. 开源可查。MIT 许可，Python 引擎加 Rust/Tauri 外壳，桌面端源码就在仓库里，能自己编译，也能改。
 6. 更新勤。仓库 2026-07-20 建，四个月做到 2.1 万星；桌面版带自动更新，官方说修完的问题能很快到达安装。
