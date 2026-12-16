@@ -1,7 +1,7 @@
 ---
 title: "World Monitor 评测：免费开源，一个网页把全球新闻、行情和灾害放到一张地图上"
 description: "免费开源的实时全球动态看板 World Monitor：一张地图看新闻、行情、航运与灾害，支持网页、桌面端、终端看板与 Docker 自托管，附功能、价格与安装方式评价。"
-pubDate: 2026-12-16T10:37:25+08:00
+pubDate: 2026-12-16T10:39:55+08:00
 tags: [开源软件, 效率工具, 自托管, 工具]
 ---
 
@@ -19,11 +19,11 @@ tags: [开源软件, 效率工具, 自托管, 工具]
 
 World Monitor 的主界面是一张可以切换 3D 地球和平面地图的世界地图，由 globe.gl 加 Three.js、deck.gl 加 MapLibre GL 两套引擎驱动，桌面端用 WebGL 渲染，手机端自动回退到 D3.js 加 TopoJSON 的 SVG 地图。地图上方按时间范围（1 小时、6 小时、24 小时、48 小时、7 天）筛选事件，密集区域的标记会自动聚合成带数字的圆点，点开能看到聚合了哪些内容。
 
-图层按组排列：自然事件类有 USGS 的 4.5 级以上地震、NASA EONET 的风暴与山火、各国官方天气预警、NASA FIRMS 的火点、水库水位；交通类有 AIS 船舶定位、FAA 机场延误与地面停飞、航空器紧急状况、主要海峡的油轮位置；基础设施类收录了 98 条海底光缆、88 条油气管道、约 11,600 个来自 OpenStreetMap 与 451 Research 的站点，以及 Epoch AI 的 GPU 集群和前沿数据中心；此外还有 19 条全球贸易航线、昼夜分界线、军事基地与核设施等图层。官方文档写明，核心功能（新闻、行情、地震、天气）不需要配置任何密钥，只有部分数据源需要自己申请免费 Key。
+图层按组排列：自然事件类有 USGS 的 4.5 级以上地震、NASA EONET 的风暴与山火、各国官方天气预警、NASA FIRMS 的火点、水库水位；交通类有 AIS 船舶定位、FAA 机场延误与地面停飞、航空器紧急状况、主要海峡的油轮位置（能源变体）；基础设施类收录了 98 条海底光缆、88 条油气管道、约 11,600 个来自 OpenStreetMap 与 451 Research 的站点，以及 Epoch AI 的 GPU 集群和前沿数据中心；此外还有 19 条全球贸易航线、昼夜分界线、军事基地与核设施等图层。官方文档写明，核心功能（新闻、行情、地震、天气）不需要配置任何密钥，只有部分数据源需要自己申请免费 Key。
 
 ### 2. 行情与预测市场：和新闻摆在一起看
 
-普通看新闻的工具很少同时给出价格。World Monitor 把市场数据做成了独立面板：主要股指与科技股来自 Finnhub（Yahoo Finance 兜底），原油、黄金、天然气、铜和 VIX 等大宗商品单独成组，加密货币通过 CoinGecko 取比特币、以太坊、Solana 的价格，11 个 SPDR 行业板块用热力图展示涨跌，还有 FRED 的经济指标、EIA 的原油产量与库存、USASpending 的联邦合同，以及 Polymarket 的预测市场概率。看板右侧可以维护自己的自选列表，最多 50 个代码。
+普通看新闻的工具很少同时给出价格。World Monitor 把市场数据做成了独立面板：主要股指与科技股来自 Finnhub（Yahoo Finance 兜底），原油、黄金、天然气、铜和 VIX 等大宗商品单独成组，加密货币通过 CoinGecko 取比特币、以太坊、Solana 的价格，11 个 SPDR 行业板块用热力图展示涨跌，还有 FRED 的经济指标、EIA 的原油产量与库存、USASpending 的联邦合同，以及 Polymarket 的预测市场概率。看板里可以维护自己的自选列表，最多 50 个代码。
 
 这些面板和新闻流、地图共用同一个屏幕，不用在行情软件和资讯 App 之间来回切。CoinGecko、Yahoo Finance、Polymarket、FRED 等来源无需密钥，Finnhub 则需要免费注册后填 Key，不填只是隐藏对应部分，不影响其余内容。
 
@@ -41,7 +41,7 @@ World Monitor 的主界面是一张可以切换 3D 地球和平面地图的世�
 
 ### 4. 六套站点变体，28 种界面语言
 
-同一套代码部署了六个站点：world（综合）、tech（科技）、finance（金融）、commodity（大宗商品）、happy（正能量）和 energy（能源）。每个变体有自己的默认面板和图层组合，比如 finance 更偏行情，energy 默认打开水库水位与油轮位置。桌面端只有一个安装包，在应用内就能切换变体，不需要按变体分别下载。
+同一套代码部署了六个站点：world（综合）、tech（科技）、finance（金融）、commodity（大宗商品）、happy（正能量）和 energy（能源）。每个变体有自己的默认面板和图层组合，比如 energy 变体默认打开水库水位并带油轮位置图层，tech 变体则多了科技公司、科技事件等科技向图层与面板。桌面端只有一个安装包，在应用内就能切换变体，不需要按变体分别下载。
 
 界面语言方面，仓库 `src/locales` 目录下有 28 份语言文件，包含简体中文、繁体中文、阿拉伯语、日语、韩语、俄语、西班牙语等，阿拉伯语等从右到左书写的语言做了 RTL 适配；README 提供中、日、俄三种语言版本，文档站也有中文页面。
 
@@ -69,7 +69,7 @@ World Monitor 的主界面是一张可以切换 3D 地球和平面地图的世�
 - **数据来源标得清楚：** 文档列出每个上游来源、是否需要密钥；核心功能开箱即用，缺 Key 只会隐藏对应图层。
 - **打开方式足够多：** 网页、Windows / macOS / Linux 桌面端、终端看板、Docker 自托管，以及 MCP、REST API 和多语言 SDK。
 - **更新勤、社区大：** 95,026 Star、14,775 Fork、55 个 Release、约 195 位贡献者、近 1.2 万次提交；v2.11 系列在 12 月上旬连续发布多个小版本。
-- **中文支持完整：** 界面含简繁中文，文档站有中文页面，中文 README 与英文版同步维护。
+- **中文支持完整：** 界面含简繁中文，文档站有中文页面，仓库还提供中文 README。
 
 **注意事项**
 
@@ -90,7 +90,7 @@ World Monitor 的主界面是一张可以切换 3D 地球和平面地图的世�
 
 ### 2. 安装桌面端（Windows / macOS / Linux）
 
-到 [GitHub Releases](https://github.com/koala73/worldmonitor/releases) 下载 v2.11.11 的安装包：Windows 有 `World.Monitor_2.11.11_x64-setup.exe`（43.2 MB）和 `.msi`（61.6 MB）；macOS 分 `aarch64.dmg`（Apple Silicon，65.7 MB）和 `x64.dmg`（Intel，67.0 MB）；Linux 有 `amd64.AppImage`（221.3 MB）和 `aarch64.AppImage`（213.0 MB）。安装后在应用内切换变体，首次打开会看到首次运行引导。
+到 [GitHub Releases](https://github.com/koala73/worldmonitor/releases) 下载 v2.11.11 的安装包：Windows 有 `World.Monitor_2.11.11_x64-setup.exe`（43.2 MB）和 `.msi`（61.6 MB）；macOS 分 `aarch64.dmg`（Apple Silicon，65.7 MB）和 `x64.dmg`（Intel，67.0 MB）；Linux 有 `amd64.AppImage`（221.3 MB）和 `aarch64.AppImage`（213.0 MB）。安装后在应用内切换变体即可。
 
 ### 3. 终端看板与命令行
 
